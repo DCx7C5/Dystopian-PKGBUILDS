@@ -1,0 +1,10 @@
+[Unit]
+Description=Extend PCR 11 with dystopian secret
+Before=ssh-tpm-agent.socket
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/tpm2_pcrextend 11:sha256=
+
+[Install]
+WantedBy=multi-user.target
